@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>جزوه تعاملی فارماکولوژی ۲ - جلسه ۸</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800&display=swap');
+
+    :root {
+      --primary:    #1a237e;
+      --secondary:  #283593;
+      --accent1:    #0277bd;
+      --accent2:    #00838f;
+      --accent3:    #6a1b9a;
+      --accent4:    #ad1457;
+      --accent5:    #e65100;
+      --bg:         #f0f4ff;
+      --card:       #ffffff;
+      --text:       #1a1a2e;
+      --muted:      #546e7a;
+      --border:     #c5cae9;
+      --green:      #1b5e20;
+      --greenlight: #e8f5e9;
+      --redlight:   #ffebee;
+      --red:        #b71c1c;
+      --yellowlight:#fff8e1;
+      --yellow:     #f57f17;
+      --bluelight:  #e3f2fd;
+      --blue:       #0d47a1;
+      --purplelight:#f3e5f5;
+      --purple:     #4a148c;
+      --teallight:  #e0f7fa;
+      --teal:       #006064;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    /* ===== COVER ===== */
+    .cover {
+      background: linear-gradient(135deg, #1a237e 0%, #283593 40%, #0277bd 100%);
+      color: white;
+      text-align: center;
+      padding: 60px 30px 50px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 300px; height: 300px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 250px; height: 250px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .cover .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50px;
+      padding: 6px 20px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+    .cover h1 {
+      font-size: 2.2em;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .cover h2 {
+      font-size: 1.22em;
+      font-weight: 400;
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+    .cover .meta {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .cover .meta-item {
+      background: rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-size: 13px;
+    }
+    .cover .meta-item span { display: block; font-weight: 700; font-size: 15px; margin-top: 3px; }
+
+    /* ===== TOC ===== */
+    .toc {
+      background: white;
+      margin: 30px auto;
+      max-width: 900px;
+      border-radius: 16px;
+      padding: 30px 35px;
+      box-shadow: 0 4px 20px rgba(26,35,126,0.08);
+      border-right: 5px solid var(--primary);
+    }
+    .toc h3 {
+      font-size: 1.2em;
+      color: var(--primary);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toc ol {
+      padding-right: 20px;
+    }
+    .toc ol li {
+      padding: 5px 0;
+      color: var(--accent1);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .toc ol li:hover { color: var(--primary); }
+
+    /* ===== MAIN WRAPPER ===== */
+    .main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      border-radius: 14px;
+      padding: 18px 25px;
+      margin: 40px 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      font-size: 1.25em;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    }
+    .section-header .icon {
+      font-size: 1.5em;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .sh-blue   { background: linear-gradient(135deg, #1565c0, #0288d1); }
+    .sh-purple { background: linear-gradient(135deg, #6a1b9a, #ab47bc); }
+    .sh-teal   { background: linear-gradient(135deg, #00695c, #26a69a); }
+    .sh-red    { background: linear-gradient(135deg, #b71c1c, #ef5350); }
+    .sh-orange { background: linear-gradient(135deg, #e65100, #ff7043); }
+    .sh-green  { background: linear-gradient(135deg, #1b5e20, #43a047); }
+    .sh-indigo { background: linear-gradient(135deg, #283593, #5c6bc0); }
+    .sh-pink   { background: linear-gradient(135deg, #880e4f, #e91e63); }
+    .sh-brown  { background: linear-gradient(135deg, #4e342e, #8d6e63); }
+    .sh-cyan   { background: linear-gradient(135deg, #006064, #00acc1); }
+
+    /* ===== SUBSECTION ===== */
+    .subsection {
+      background: white;
+      border-radius: 12px;
+      padding: 22px 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border-top: 3px solid transparent;
+    }
+    .sub-blue   { border-top-color: #1565c0; }
+    .sub-purple { border-top-color: #6a1b9a; }
+    .sub-teal   { border-top-color: #00695c; }
+    .sub-red    { border-top-color: #b71c1c; }
+    .sub-orange { border-top-color: #e65100; }
+    .sub-green  { border-top-color: #1b5e20; }
+    .sub-indigo { border-top-color: #283593; }
+    .sub-pink   { border-top-color: #880e4f; }
+    .sub-brown  { border-top-color: #4e342e; }
+    .sub-cyan   { border-top-color: #006064; }
+
+    .subsection h4 {
+      font-size: 1.05em;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed var(--border);
+      color: var(--secondary);
+    }
+
+    /* ===== INFO BOX ===== */
+    .infobox {
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      display: flex;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .infobox .ib-icon { font-size: 1.3em; flex-shrink: 0; margin-top: 1px; }
+    .ib-blue   { background: var(--bluelight);   border-right: 4px solid #1565c0; color: #0d1b5e; }
+    .ib-green  { background: var(--greenlight);  border-right: 4px solid #2e7d32; color: #1b3a1f; }
+    .ib-red    { background: var(--redlight);    border-right: 4px solid #c62828; color: #5c0000; }
+    .ib-yellow { background: var(--yellowlight); border-right: 4px solid #f9a825; color: #4a2c00; }
+    .ib-purple { background: var(--purplelight); border-right: 4px solid #6a1b9a; color: #2d0048; }
+    .ib-teal   { background: var(--teallight);   border-right: 4px solid #006064; color: #003033; }
+
+    /* ===== LIST STYLES ===== */
+    .list-styled {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0;
+    }
+    .list-styled li {
+      padding: 5px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      border-bottom: 1px dotted #e8eaf6;
+    }
+    .list-styled li:last-child { border-bottom: none; }
+    .list-styled li::before {
+      content: '◈';
+      color: var(--accent1);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .list-styled.green li::before  { color: #2e7d32; }
+    .list-styled.red li::before    { color: #c62828; }
+    .list-styled.purple li::before { color: #6a1b9a; }
+    .list-styled.teal li::before   { color: #006064; }
+    .list-styled.orange li::before { color: #e65100; }
+
+    /* ===== SAFARI & MOBILE TEXT ALIGN FIX ===== */
+    .li-content {
+      flex: 1;
+      display: inline;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    /* ===== TAGS / PILLS ===== */
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 2px 2px;
+    }
+    .tag-blue   { background: #e3f2fd; color: #0d47a1; }
+    .tag-red    { background: #ffebee; color: #b71c1c; }
+    .tag-green  { background: #e8f5e9; color: #1b5e20; }
+    .tag-purple { background: #f3e5f5; color: #4a148c; }
+    .tag-orange { background: #fff3e0; color: #e65100; }
+    .tag-teal   { background: #e0f7fa; color: #006064; }
+    .tag-yellow { background: #fff8e1; color: #f57f17; }
+    .tag-pink   { background: #fce4ec; color: #880e4f; }
+
+    /* ===== TABLE ===== */
+    .table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    table thead tr {
+      background: var(--primary);
+      color: white;
+    }
+    table thead th {
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+    table tbody tr:nth-child(even) { background: #f5f7ff; }
+    table tbody tr:hover { background: #e8eaf6; }
+    table tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e0e4f8;
+      vertical-align: top;
+    }
+    table tbody tr:last-child td { border-bottom: none; }
+
+    /* ===== HIGHLIGHT BADGE ===== */
+    .hbadge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #fff176, #ffee58);
+      color: #4a2c00;
+      border: 1px solid #f9a825;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ===== GRID 2-COL ===== */
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 14px 0;
+    }
+    @media(max-width:640px){ .grid2 { grid-template-columns: 1fr; } }
+
+    /* ===== MINI CARD ===== */
+    .mini-card {
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      margin-bottom: 15px;
+    }
+    .mc-blue   { background: #e8eaf6; border-right: 3px solid #3949ab; }
+    .mc-green  { background: #e8f5e9; border-right: 3px solid #388e3c; }
+    .mc-red    { background: #ffebee; border-right: 3px solid #e53935; }
+    .mc-purple { background: #f3e5f5; border-right: 3px solid #8e24aa; }
+    .mc-orange { background: #fff3e0; border-right: 3px solid #f4511e; }
+    .mc-teal   { background: #e0f7fa; border-right: 3px solid #00838f; }
+    .mini-card h5 { font-weight: 700; margin-bottom: 8px; font-size: 14px; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--primary);
+      color: rgba(255,255,255,0.85);
+      text-align: center;
+      padding: 25px;
+      font-size: 13px;
+      margin-top: 60px;
+    }
+
+    /* ===== KEY-VALUE ROW (SAFARI COMPATIBLE) ===== */
+    .kv-row {
+      padding: 8px 0;
+      font-size: 14px;
+      border-bottom: 1px dotted #e0e4f8;
+      line-height: 1.8;
+    }
+    .kv-row:last-child { border-bottom: none; }
+    .kv-key {
+      font-weight: 700;
+      color: var(--secondary);
+      display: inline;
+      margin-left: 6px;
+    }
+    .kv-value {
+      color: var(--text);
+      display: inline;
+    }
+
+    strong.em { color: #b71c1c; }
+    strong.em2 { color: #1565c0; }
+    strong.em3 { color: #2e7d32; }
+    strong.em4 { color: #6a1b9a; }
+
+    /* ===== INTERACTIVE SYSTEM CSS ===== */
+    .note-marker {
+      background-color: #ffd54f !important;
+      border: 1px solid #ffb300 !important;
+      color: #000 !important;
+      border-radius: 4px !important;
+      cursor: pointer !important;
+      padding: 1px 4px !important;
+      margin: 0 3px !important;
+      font-size: 11px !important;
+      user-select: none !important;
+      display: inline-block !important;
+      vertical-align: middle !important;
+      font-weight: bold !important;
+      position: relative;
+      animation: notePulse 2s infinite;
+    }
+    @keyframes notePulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    .note-tooltip {
+      display: none;
+      position: absolute;
+      bottom: 125%;
+      right: 0;
+      background: #37474f;
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      min-width: 180px;
+      max-width: 250px;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+      white-space: normal;
+      line-height: 1.5;
+      font-weight: normal;
+      text-align: right;
+    }
+    .note-marker:hover .note-tooltip, .note-marker:active .note-tooltip {
+      display: block !important;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(26, 35, 126, 0.5);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      direction: rtl;
+    }
+    .modal-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      border-top: 5px solid var(--primary);
+    }
+    .modal-card h4 {
+      margin-bottom: 14px;
+      color: var(--primary);
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .modal-textarea {
+      width: 100%;
+      height: 120px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      resize: none;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      font-size: 13px;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-danger { background: var(--red); color: white; }
+    .btn-secondary { background: #eceff1; color: #37474f; }
+
+    #highlight-panel {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+      border-radius: 50px;
+      padding: 10px 20px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 2px solid var(--primary);
+      direction: rtl;
+      width: max-content;
+      max-width: 95%;
+    }
+    #highlight-panel span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .hl-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .hl-btn:hover { transform: scale(1.15); }
+    .hl-btn-yellow { background-color: #fff59d; }
+    .hl-btn-green  { background-color: #c8e6c9; }
+    .hl-btn-blue   { background-color: #bbdefb; }
+    .hl-btn-pink   { background-color: #f8bbd0; }
+    .panel-action-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .panel-action-btn-red { background: var(--red); }
+  </style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="badge">فارماکولوژی ۲</div>
+  <h1>جزوه کامل استئوپروز (پوکی استخوان)</h1>
+  <div class="meta">
+    <div class="meta-item">نویسنده:<span>احمدرضا عبداللهی پور</span></div>
+    <div class="meta-item">شماره جلسه:<span>8</span></div>
+    <div class="meta-item">برای دریافت فایل های بیشتر به بات تلگرامی مراجعه کنید
+                        
+<a href="https://t.me/Medical_house_bot" target="_blank" style="
+    display: inline-block;
+    padding: 5px 12px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-family: Tahoma, sans-serif;
+    font-weight: bold;">
+    🤖 شروع گفتگو با بات
+</a></div>
+
+  </div>
+</div>
+
+<div class="toc">
+  <h3>📋 فهرست مطالب</h3>
+  <ol>
+    <li>بیس‌فسفونات‌ها (Bisphosphonates) - آلندرونات، ریزدرونات، ایباندرونات و زولدرونیک اسید</li>
+    <li>درمان‌های هورمونی: استروژن و مدولاتورهای انتخابی گیرنده استروژن (SERMs)</li>
+    <li>پاراتورمون و آنالوگ‌های هورمونی: تری‌پاراتاید و آبالوپاراتاید</li>
+    <li>مهارکننده‌های RANKL: دنازومب (Denosumab)</li>
+    <li>استرانسیوم رانلات (Strontium Ranelate) و اثرات دوگانه آن</li>
+    <li>پروتکل‌های انتخاب درمان، مانیتورینگ و دوره استراحت دارویی (Drug Holiday)</li>
+  </ol>
+</div>
+
+<div class="main">
+
+  <div class="infobox ib-yellow">
+    <span class="ib-icon">⚠️</span>
+    <div>
+      <strong>توجه مهم:</strong> این جلسه ادامه جلسه هفتم بوده و تمامی داروهای ذکر شده در این جزوه به طور اختصاصی جهت پیشگیری و درمان پوکی استخوان (Osteoporosis) کاربرد دارند.
+    </div>
+  </div>
+
+  <!-- SECTION 1: BISPHOSPHONATES -->
+  <div class="section-header sh-blue">
+    <div class="icon">🔵</div>
+    <span>۱. بیس‌فسفونات‌ها (Bisphosphonates)</span>
+  </div>
+
+  <div class="subsection sub-blue">
+    <h4>مکانیسم اثر و رفتارهای فارماکولوژیک</h4>
+    <p>بیس‌فسفونات‌ها پرکاربردترین رده دارویی در درمان پوکی استخوان به شمار می‌روند:</p>
+    <ul class="list-styled green">
+      <li><span class="li-content"><strong>تجمع در ماتریکس استخوان:</strong> این داروها به ساختار هیدروکسی‌آپاتیت ماتریکس استخوان متصل شده و برای مدت طولانی در آن باقی می‌مانند (دارای اثر طولانی‌مدت یا Long-acting).</span></li>
+      <li><span class="li-content"><strong>مهار استئوکلاست‌ها:</strong> به صورت مستقیم با مهار فعالیت استئوکلاست‌ها مانع از تجزیه و بازجذب ماتریکس استخوانی می‌شوند.</span></li>
+      <li><span class="li-content"><strong>القاء آپوپتوز:</strong> باعث فعال شدن فرآیند مرگ برنامه‌ریزی‌شده (Apoptosis) در سلول‌های استئوکلاست تخریب‌کننده استخوان می‌گردند.</span></li>
+      <li><span class="li-content"><strong>اثرات ضد بازجذب طولانی‌مدت:</strong> حتی پس از قطع مصرف دارو، اثرات درمانی آن تا حدود ۴ الی ۵ سال در ماتریکس استخوانی باقی می‌ماند.</span></li>
+    </ul>
+  </div>
+
+  <div class="subsection sub-blue">
+    <h4>اصول حیاتی و نکات مهم در مصرف خوراکی</h4>
+    <div class="infobox ib-red">
+      <span class="ib-icon">🚫</span>
+      <div>
+        <strong>جذب ناچیز:</strong> میزان جذب خوراکی بیس‌فسفونات‌ها بسیار اندک و کمتر از ۱٪ است. از این رو، رعایت دقیق دستورالعمل‌های مصرف جهت جلوگیری از شکست درمان ضروری است.
+      </div>
+    </div>
+    <ul class="list-styled orange">
+      <li><span class="li-content"><strong>معده کاملاً خالی:</strong> دارو باید حتماً صبح ناشتا با معده خالی و فقط با یک لیوان آب ساده (۱۸۰ الی ۲۴۰ میلی‌لیتر) مصرف شود.</span></li>
+      <li><span class="li-content"><strong>ممنوعیت همزمانی:</strong> مصرف همزمان دارو با غذا، کلسیم، مکمل‌های آهن و روی، قهوه، چای، آبمیوه یا نوشابه به علت مهار کامل جذب دارو مطلقاً ممنوع است.</span></li>
+      <li><span class="li-content"><strong>حفظ وضعیت ایستاده:</strong> بیمار باید تا حداقل ۳۰ دقیقه (در مورد ایباندرونات ۶۰ دقیقه) پس از مصرف دارو، در حالت کاملاً ایستاده یا نشسته باقی بماند و از دراز کشیدن خودداری کند تا از ریفلاکس اسید و آسیب شدید مری جلوگیری شود.</span></li>
+    </ul>
+  </div>
+
+  <div class="subsection sub-blue">
+    <h4>انواع داروها و دوزهای رایج</h4>
+    <div class="grid2">
+      <div class="mini-card mc-blue">
+        <h5>۱. آلندرونات (Alendronate) - خوراکی</h5>
+        <div class="kv-row"><span class="kv-key">دوز درمانی:</span><span class="kv-value">10 mg روزانه یا 70 mg هفتگی</span></div>
+        <div class="kv-row"><span class="kv-key">دوز پیشگیری:</span><span class="kv-value">5 mg روزانه یا 35 mg هفتگی</span></div>
+      </div>
+      <div class="mini-card mc-teal">
+        <h5>۲. ریزدرونات (Risedronate) - خوراکی</h5>
+        <p>کاربرد در بیمارانی که تحمل گوارشی بهتری نیاز دارند. دوز رایج آن 35 mg هفتگی یا 150 mg ماهانه است. این دارو در ایران گران‌تر بوده و دسترسی به آن محدودتر است.</p>
+      </div>
+    </div>
+
+    <div class="mini-card mc-purple">
+      <h5>۳. زولدرونیک اسید (Zoledronic Acid) - تزریقی (IV)</h5>
+      <p>در بیمارانی که قادر به تحمل داروهای خوراکی نیستند یا مشکلات شدید مری دارند تجویز می‌شود. این دارو دو نام تجاری بسیار معروف با کاربردهای متفاوت دارد:</p>
+      <ul class="list-styled purple">
+        <li><span class="li-content"><strong>آکلاستا (Aclasta):</strong> دوز ۵ میلی‌گرمی به صورت انفوزیون وریدی سالی یک‌بار جهت درمان استئوپروز. به دلیل عدم تولید داخل، گران‌قیمت بوده و تهیه آن برای بیماران دشوار است.</span></li>
+        <li><span class="li-content"><strong>زومتا (Zometa):</strong> دوز ۴ میلی‌گرمی به صورت انفوزیون وریدی، ماهی یک‌بار. معمولاً در بیماران مبتلا به سرطان که تحت شیمی‌درمانی هستند و دچار هایپرکلسمی بدخیم (Malignant Hypercalcemia) شده‌اند استفاده می‌شود.</span></li>
+      </ul>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>نام ژنریک دارو</th>
+            <th>دوز معمول درمانی</th>
+            <th>فاصله مانیتورینگ کلیوی</th>
+            <th>ملاحظات اختصاصی</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Alendronate</td>
+            <td>70 mg هفتگی (خوراکی)</td>
+            <td>نیاز به پایش کراتینین قبل شروع</td>
+            <td>ایستادن ۳۰ دقیقه بعد مصرف</td>
+          </tr>
+          <tr>
+            <td>Risedronate</td>
+            <td>35 mg هفتگی (خوراکی)</td>
+            <td>با احتیاط در نارسایی خفیف</td>
+            <td>تحمل گوارشی بهتر از آلندرونات</td>
+          </tr>
+          <tr>
+            <td>Ibandronate</td>
+            <td>150 mg ماهانه (خوراکی) یا 3mg IV</td>
+            <td>پایش کراتینین در فرم وریدی</td>
+            <td>۶۰ دقیقه ایستادن و ناشتا بودن</td>
+          </tr>
+          <tr>
+            <td>Zoledronic Acid</td>
+            <td>5 mg سالانه IV (Aclasta)</td>
+            <td>بسیار حیاتی قبل از هر دوز تزریق</td>
+            <td>نیاز به هیدراتاسیون کافی قبل تزریق</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection sub-blue">
+    <h4>عوارض جانبی و موارد منع مصرف</h4>
+    <div class="grid2">
+      <div class="mini-card mc-red">
+        <h5>عوارض جانبی شایع و نادر</h5>
+        <ul class="list-styled red">
+          <li><span class="li-content"><strong>گوارشی:</strong> تحریک شدید مخاط مری و معده (ازوفاژیت، درد اپی‌گاستر، تهوع و زخم مری).</span></li>
+          <li><span class="li-content"><strong>عضلانی-اسکلتی:</strong> میالژی و دردهای شدید و مبهم استخوانی و عضلانی.</span></li>
+          <li><span class="li-content"><strong>استئونکروز فک (ONJ):</strong> مهم‌ترین عارضه نادر. به دلیل خطر بروز تخریب استخوان فک، بررسی وضعیت سلامت دندان‌ها و بهداشت دهان قبل از شروع درمان الزامی است.</span></li>
+        </ul>
+      </div>
+      <div class="mini-card mc-red">
+        <h5>موارد منع مصرف مطلق</h5>
+        <ul class="list-styled red">
+          <li><span class="li-content">وجود زخم فعال معده و اثنی‌عشر.</span></li>
+          <li><span class="li-content">اختلالات حرکتی مری، تنگی مری، یا اختلال در کارکرد دریچه کاردیا (خطر ازوفاژیت بسیار شدید).</span></li>
+          <li><span class="li-content">بیماران مبتلا به نارسایی مزمن کلیه (CKD) با میزان GFR کمتر از ۳۰ میلی‌لیتر در دقیقه.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: ESTROGEN & SERMS -->
+  <div class="section-header sh-purple">
+    <div class="icon">🟣</div>
+    <span>۲. هورمون‌درمانی و مدولاتورهای انتخابی گیرنده استروژن (SERMs)</span>
+  </div>
+
+  <div class="subsection sub-purple">
+    <h4>استروژن‌ها (Estrogens)</h4>
+    <p>استروژن‌ها تا سال ۲۰۰۲ میلادی به عنوان خط اول درمان و پیشگیری از پوکی استخوان در زنان یائسه شناخته می‌شدند:</p>
+    <ul class="list-styled purple">
+      <li><span class="li-content"><strong>مکانیسم اثر:</strong> هورمون استروژن باعث تحریک استئوبلاست‌ها جهت رسوب و جذب کلسیم شده و همزمان فعالیت استئوکلاست‌ها را مهار می‌نماید.</span></li>
+      <li><span class="li-content"><strong>کنترل علائم یائسگی:</strong> علاوه بر کاهش تحلیل استخوان، به بهبود گرگرفتگی، خشکی ناحیه واژن و اختلالات خواب کمک شایانی می‌کند.</span></li>
+      <li><span class="li-content"><strong>ریسک‌های جدی عروقی و انکولوژی:</strong> استفاده مداوم از استروژن خطرات ترومبوآمبولی (DVT/PE)، سرطان پستان (Breast Cancer) و سردردهای میگرنی را به شدت افزایش می‌دهد.</span></li>
+      <li><span class="li-content"><strong>پنجره طلایی مصرف:</strong> عوارض ترومبوآمبولیک و سرطان سینه معمولاً بعد از ۳ تا ۴ سال مصرف بروز پیدا می‌کنند؛ لذا مطلوب است مصرف استروژن فقط در سال اول یائسگی با دوز پایین آغاز شود و سپس قطع گردد یا به کمترین میزان ممکن تقلیل یابد.</span></li>
+      <li><span class="li-content"><strong>ملاحظه رحم سالم:</strong> در صورت وجود رحم، استروژن هرگز نباید به تنهایی تجویز شود و جهت جلوگیری از سرطان آندومتر، ترکیب با پروژسترون الزامی است.</span></li>
+    </ul>
+  </div>
+
+  <div class="subsection sub-purple">
+    <h4>مدولاتورهای انتخابی گیرنده استروژن (SERMs)</h4>
+    <p>داروهایی نظیر <strong>رالوکسیفن (Raloxifene)</strong> و <strong>تاموکسیفن (Tamoxifen)</strong> با نشستن روی گیرنده‌های استروژن عملکرد دوگانه‌ای از خود نشان می‌دهند:</p>
+    <div class="infobox ib-purple">
+      <span class="ib-icon">🧬</span>
+      <div>
+        <strong>عملکرد بافتی انتخابی:</strong> اثر آگونیستی بر روی استخوان و قلب (کاهش کلسترول خون و ریسک قلبی) و اثر آنتاگونیستی بر روی بافت پستان و آندومتر رحم (کاهش ریسک سرطان).
+      </div>
+    </div>
+    <ul class="list-styled green">
+      <li><span class="li-content"><strong>محافظت از آندومتر:</strong> بر خلاف استروژن خالص، خطر ایجاد سرطان آندومتر رحم را به هیچ عنوان افزایش نمی‌دهند.</span></li>
+      <li><span class="li-content"><strong>کاهش خطر سرطان سینه:</strong> تاموکسیفن اثربخشی بیشتری نسبت به رالوکسیفن در کاهش ابتلا به سرطان پستان دارد. رالوکسیفن نیز ریسک سرطان‌های تهاجمی پستان را تا ۶۵٪ کاهش می‌دهد.</span></li>
+      <li><span class="li-content"><strong>محدودیت اثربخشی استخوانی:</strong> این داروها اثر بسیار قوی بر کاهش شکستگی‌های مهره‌ای (Vertebral) دارند، اما اثر بسیار ناچیزی بر شکستگی‌های هیپ (استخوان ران) و غیرمهره‌ای نشان می‌دهند.</span></li>
+      <li><span class="li-content"><strong>عوارض جانبی:</strong> افزایش خطر ترومبوز ورید عمقی (DVT)، آمبولی و تشدید علائم گرگرفتگی.</span></li>
+    </ul>
+  </div>
+
+  <div class="subsection sub-purple">
+    <h4>نکات بالینی و ترکیبی ویژه</h4>
+    <div class="mini-card mc-orange">
+      <h5>۱. کاندیدهای طلایی استفاده از SERM</h5>
+      <p>زنان مستعد پوکی استخوان که دارای سابقه خانوادگی درجه ۲ یا ۳ سرطان سینه هستند، مجاز به مصرف رالوکسیفن یا تاموکسیفن می‌باشند.</p>
+    </div>
+    <div class="mini-card mc-blue">
+      <h5>۲. جایگزینی در نارسایی کلیه</h5>
+      <p>در صورتی که بیمار به دلیل نارسایی کلیوی و GFR زیر ۳۰ قادر به استفاده از بیس‌فسفونات‌های خوراکی یا تزریقی نباشد، رالوکسیفن بهترین گزینه جایگزین به شمار می‌رود.</p>
+    </div>
+    <div class="mini-card mc-purple">
+      <h5>۳. ترکیب آلندرونات و رالوکسیفن</h5>
+      <p>این ترکیب تراکم استخوان را بیشتر از درمان تک‌دارویی افزایش می‌دهد اما عوارض جانبی آن شامل گرگرفتگی‌های گذرا و افزایش چشمگیر خطر ترومبوز عروقی (DVT) است.</p>
+    </div>
+    <div class="infobox ib-red">
+      <span class="ib-icon">🚨</span>
+      <div>
+        <strong>قانون قطع ۷۲ ساعت قبل جراحی:</strong> به دلیل ریسک بالای ترومبوآمبولی ناشی از بی‌حرکتی پس از اعمال جراحی بزرگ، مصرف تمامی بیس‌فسفونات‌ها و داروهای گروه SERM باید دقیقاً <strong>۷۲ ساعت قبل از جراحی</strong> متوقف گردد.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: PTH & ANABOLICS -->
+  <div class="section-header sh-teal">
+    <div class="icon">🟢</div>
+    <span>۳. پاراتورمون و آنالوگ‌های هورمونی (PTH & Anabolics)</span>
+  </div>
+
+  <div class="subsection sub-teal">
+    <h4>فیزیولوژی هورمون پاراتیروئید (PTH)</h4>
+    <p>عملکرد هورمون پاراتیروئید در بدن به شدت وابسته به نحوه قرارگیری در معرض بافت استخوانی است:</p>
+    <ul class="list-styled teal">
+      <li><span class="li-content"><strong>قرارگیری مزمن و مداوم (Continuous):</strong> افزایش مداوم این هورمون (مانند هایپرپاراتیروئیدیسم) منجر به خروج کلسیم از استخوان، تجزیه ماتریکس و بروز شدید پوکی استخوان می‌شود. همزمان بازجذب کلسیم در کلیه و روده (با واسطه فعال‌سازی ویتامین D) افزایش می‌یابد.</span></li>
+      <li><span class="li-content"><strong>قرارگیری متناوب و دوز پایین (Intermittent):</strong> تزریق متناوب و دوره‌ای دوز پایین این هورمون، اثر کاملاً برعکس (آنابولیک یا استخوان‌ساز) داشته و فعالیت استئوبلاست‌ها را تحریک می‌کند.</span></li>
+      <li><span class="li-content"><strong>ملاحظه نارسایی مزمن کلیه (CRF):</strong> در بیماران کلیوی به دلیل عدم سنتز ویتامین D فعال و در نتیجه کاهش کلسیم خون، ترشح PTH به طور مزمن بالا می‌رود. این امر تحلیل استخوانی شدیدی ایجاد می‌کند که حتی تا بند انگشتان پیش می‌رود و تنها راه درمان آن جراحی و خارج کردن غده پاراتیروئید (Parathyroidectomy) است.</span></li>
+    </ul>
+  </div>
+
+  <div class="subsection sub-teal">
+    <h4>تری‌پاراتاید (Teriparatide / PTH 1-34)</h4>
+    <p>تری‌پاراتاید دارویی گران‌قیمت و اولین داروی استخوان‌ساز (آنابولیک) تاییدشده است که بخش فعالی از هورمون PTH را در خود دارد:</p>
+    <div class="kv-row"><span class="kv-key">مکانیسم عمل اصلی:</span><span class="kv-value">افزایش فعالیت استئوبلاست‌ها، افزایش تراکم و توده معدنی استخوان و کاهش شدید شکستگی‌های مهره‌ای و غیرمهره‌ای.</span></div>
+    <div class="kv-row"><span class="kv-key">مدت زمان مجاز مصرف:</span><span class="kv-value">حداکثر ۲۴ ماه (۲ سال) در کل طول زندگی بیمار.</span></div>
+    <div class="kv-row"><span class="kv-key">عوارض جانبی مهم:</span><span class="kv-value">درد عضلانی و اسکلتی (میالژی)، سرگیجه، تهوع، سردرد، هایپرکلسمی خفیف و گذرا (۴ تا ۶ ساعت پس از تزریق)، هایپرکلسیوری و افزایش اسید اوریک خون.</span></div>
+    
+    <div class="infobox ib-yellow">
+      <span class="ib-icon">⚠️</span>
+      <div>
+        <strong>هشدار استئوسارکوم:</strong> در مطالعات جانوری روی موش‌ها، افزایش احتمال ابتلا به سرطان استخوان (Osteosarcoma) با مصرف این دارو دیده شده است (هرچند در انسان‌ها این مورد هنوز اثبات یا تایید نشده است).
+      </div>
+    </div>
+
+    <div class="mini-card mc-green">
+      <h5>قاعده توالی درمان (Sequential Therapy)</h5>
+      <p>مصرف همزمان تری‌پاراتاید با داروهای ضد بازجذب استخوان (مانند بیس‌فسفونات‌ها) اثر آنابولیک آن را سرکوب می‌کند. بنابراین اصولی‌ترین رژیم درمانی بدین صورت است:</p>
+      <p>ابتدا تری‌پاراتاید به مدت ۲ سال به صورت کاملاً مستقل مصرف شده و پس از اتمام این دوره، درمان ضد بازجذب با بیس‌فسفونات‌ها آغاز می‌گردد تا توده استخوانی جدید ایجاد شده حفظ شود.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 4: DENOSUMAB -->
+  <div class="section-header sh-pink">
+    <div class="icon">💗</div>
+    <span>۴. دنازومب (Denosumab) - مهار بیولوژیک RANKL</span>
+  </div>
+
+  <div class="subsection sub-pink">
+    <h4>مکانیسم، دوز و رفتارهای بیولوژیک</h4>
+    <p>دنازومب یک آنتی‌بادی تک‌تکه‌ای (Monoclonal Antibody) پیشرفته است که مسیر فعال‌سازی استئوکلاست‌ها را نشانه می‌گیرد:</p>
+    <ul class="list-styled orange">
+      <li><span class="li-content"><strong>مکانیسم اثر:</strong> این دارو با اتصال اختصاصی به پروتئین RANKL، مانع از اتصال آن به گیرنده RANK روی سطح استئوکلاست‌ها می‌شود و در نتیجه فرآیند بلوغ، بقا و تخریب استخوان توسط استئوکلاست‌ها را کاملاً مهار می‌سازد.</span></li>
+      <li><span class="li-content"><strong>دوز و نحوه تجویز در پوکی استخوان:</strong> ۶۰ میلی‌گرم به صورت تزریق زیرجلدی (SC) هر ۶ ماه یک‌بار.</span></li>
+      <li><span class="li-content"><strong>دوز شیمی‌درمانی:</strong> ۱۲۰ میلی‌گرم زیرجلدی به صورت ماهیانه برای بیماران سرطانی مبتلا به هایپرکلسمی ناشی از متاستازهای استخوانی بدخیم.</span></li>
+      <li><span class="li-content"><strong>جایگاه در نارسایی کلیه:</strong> این دارو بر خلاف بیس‌فسفونات‌ها در کلیه متابولیزه نمی‌شود و بهترین جایگزین در بیماران با GFR زیر ۳۰ یا مبتلا به نارسایی حاد کلیوی است.</span></li>
+    </ul>
+
+    <div class="infobox ib-red">
+      <span class="ib-icon">🚨</span>
+      <div>
+        <strong>خطر اثر بازگشتی (Rebound Effect):</strong> قطع ناگهانی دنازومب منجر به افزایش انفجاری فعالیت استئوکلاست‌ها و بروز شکستگی‌های متعدد ستون فقرات می‌گردد. هرگز نباید تزریق‌های ۶ ماهه بیش از ۱ ماه به تاخیر بیفتند. در صورت تصمیم به قطع دارو، باید بلافاصله درمان جایگزین با یک بیس‌فسفونات قوی (مانند زولدرونیک اسید یا آلندرونات) آغاز شود.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: STRONTIUM RANELATE -->
+  <div class="section-header sh-orange">
+    <div class="icon">🟠</div>
+    <span>۵. استرانسیوم رانلات (Strontium Ranelate)</span>
+  </div>
+
+  <div class="subsection sub-orange">
+    <h4>مکانیسم اثر دوگانه و چالش‌های ایمنی</h4>
+    <p>استرانسیوم رانلات یکی از داروهای قوی و دوگانه در درمان استئوپروزهای بسیار شدید است:</p>
+    <ul class="list-styled orange">
+      <li><span class="li-content"><strong>اثر دوگانه (Dual Action):</strong> به طور همزمان باعث افزایش سنتز و تشکیل استخوان جدید توسط استئوبلاست‌ها و کاهش تحلیل و تخریب استخوان توسط استئوکلاست‌ها می‌شود.</span></li>
+      <li><span class="li-content"><strong>وضعیت تایید بالینی:</strong> به دلیل بروز عوارض بسیار خطرناک قلبی-عروقی، <strong>توسط سازمان غذا و داروی آمریکا (FDA) تایید نشده است</strong>، اما همچنان در برخی کشورهای اروپایی با محدودیت‌های شدید تجویز می‌گردد.</span></li>
+      <li><span class="li-content"><strong>موارد منع مصرف مطلق:</strong> بیماران دارای سابقه سکته مغزی (Stroke)، بیماری عروق کرونر قلب (CAD)، فشار خون بالا و غیرقابل کنترل، و افراد مستعد سکته قلبی (MI).</span></li>
+      <li><span class="li-content"><strong>نحوه مصرف:</strong> به صورت ساشه پودری تک‌دوز روزانه که باید در آب حل شده و شب‌ها قبل از خواب با معده خالی مصرف شود.</span></li>
+    </ul>
+
+    <div class="box box-yellow" style="background: var(--yellowlight); border-right: 4px solid var(--yellow); padding: 15px; border-radius: 8px; margin-top: 15px;">
+      <h5 style="color: #4a2c00; font-weight: bold; margin-bottom: 5px;">⚠️ تداخل تشخیصی بسیار مهم در تست سنجش تراکم استخوان (BMD)</h5>
+      <p style="font-size: 13.5px; color: #4a2c00;">
+        عنصر استرانسیوم جرمی سنگین‌تر از کلسیم دارد و با ترسیب در ماتریکس استخوانی، در زمان انجام اسکن دانسیته استخوان (DXA)، چگالی را به صورت <strong>کاذب بالا</strong> نشان می‌دهد. در واقع تراکم استخوان بیمار به این حد نرسیده است بلکه ترسیب فلز سنگین استرانسیوم باعث خطای مثبت کاذب دستگاه سنجش می‌گردد.
+      </p>
+    </div>
+  </div>
+
+  <!-- SECTION 6: CLINICAL PROTOCOLS -->
+  <div class="section-header sh-green">
+    <div class="icon">🟢</div>
+    <span>۶. پروتکل‌های درمانی، مانیتورینگ و Drug Holiday</span>
+  </div>
+
+  <div class="subsection sub-green">
+    <h4>الگوریتم انتخاب و خطوط درمانی</h4>
+    <div class="grid2">
+      <div class="mini-card mc-green">
+        <h5>خط اول درمان (First Line)</h5>
+        <p>استفاده از بیس‌فسفونات‌های خوراکی (مانند آلندرونات) به همراه مصرف روزانه مکمل‌های کلسیم و ویتامین D به عنوان پایه و اساس درمان پوکی استخوان.</p>
+      </div>
+      <div class="mini-card mc-orange">
+        <h5>معیارهای خط دوم درمان (تری‌پاراتاید)</h5>
+        <p>تری‌پاراتاید در استئوپروزهای بسیار شدید کاربرد دارد. بیمار باید حداقل یکی از دو شرط زیر را دارا باشد تا واجد شرایط دریافت این دارو شود:</p>
+        <ul class="list-styled orange">
+          <li><span class="li-content">کسب نمره تراکم استخوان کمتر یا مساوی ۳.۵- (T-score &le; -3.5).</span></li>
+          <li><span class="li-content">کسب نمره T-score &le; -2 به همراه سابقه بروز حداقل یک شکستگی ناشی از پوکی استخوان.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection sub-green">
+    <h4>دوره استراحت دارویی (Drug Holiday)</h4>
+    <div class="infobox ib-teal">
+      <span class="ib-icon">🛑</span>
+      <div>
+        <strong>ویژه بیس‌فسفونات‌ها:</strong> به دلیل ماندگاری طولانی‌مدت بیس‌فسفونات‌ها در ماتریکس استخوان و با هدف کاهش ریسک عوارض نادر مانند استئونکروز فک و شکستگی آتیپیک فمور، پس از یک دوره مصرف مداوم، درمان برای مدتی متوقف می‌شود.
+      </div>
+    </div>
+    <ul class="list-styled green">
+      <li><span class="li-content"><strong>مدت زمان مصرف قبل استراحت:</strong> معمولاً پس از ۳ تا ۵ سال مصرف مداوم بیس‌فسفونات‌ها، دارودهی قطع می‌شود.</span></li>
+      <li><span class="li-content"><strong>نحوه ارزیابی مجدد:</strong> در حین دوره استراحت، سنجش تراکم استخوان (BMD) بیمار به طور منظم بررسی می‌شود و در صورت افت مجدد توده استخوانی، دارو مجدداً شروع می‌گردد.</span></li>
+    </ul>
+  </div>
+
+  <div class="subsection sub-green">
+    <h4>جدول خلاصه پایش‌های بالینی و آزمایشگاهی</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>پارامتر آزمایشگاهی / بالینی</th>
+            <th>دوره زمانی پایش</th>
+            <th>هدف درمانی و بالینی</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>تراکم استخوان (BMD) با DXA</td>
+            <td>هر ۱ تا ۲ سال یک‌بار</td>
+            <td>بررسی پایداری یا بهبود تراکم استخوان؛ تغییرات مثبت نشانه اثربخشی درمان است.</td>
+          </tr>
+          <tr>
+            <td>کلسیم سرم خون</td>
+            <td>قبل از شروع و سپس به صورت سالانه</td>
+            <td>شناسایی و درمان هیپوکلسمی قبل از تزریق دنازومب یا بیس‌فسفونات‌ها.</td>
+          </tr>
+          <tr>
+            <td>ویتامین D3 سرم</td>
+            <td>به صورت دوره‌ای سالانه</td>
+            <td>حفظ سطح خونی بالای 30 ng/mL جهت اطمینان از جذب کلسیم کافی.</td>
+          </tr>
+          <tr>
+            <td>عملکرد کلیه (eGFR و کراتینین)</td>
+            <td>قبل از شروع درمان و قبل از هر تزریق وریدی</td>
+            <td>عدم تجویز بیس‌فسفونات در GFR زیر ۳۰ و پایش نارسایی حاد کلیه.</td>
+          </tr>
+          <tr>
+            <td>بررسی وضعیت سلامت دندان‌ها</td>
+            <td>قبل از شروع بیس‌فسفونات‌ها و دنازومب</td>
+            <td>پیشگیری از عارضه وحشتناک استئونکروز فک (ONJ) ناشی از کشیدن دندان یا جراحی فک.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div> <!-- END MAIN -->
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <p>تهیه شده توسط احمدرضا عبداللهی پور</p>
+  <p>برای دریافت فایل های بیشتر به بات تلگرامی مراجعه کنید
+                        
+<a href="https://t.me/Medical_house_bot" target="_blank" style="
+    display: inline-block;
+    padding: 5px 12px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-family: Tahoma, sans-serif;
+    font-weight: bold;">
+    🤖 شروع گفتگو با بات
+</a></p>
+</div>
+
+<!-- ===== INTERACTIVE MULTI-PLATFORM FLOATING PANEL ===== -->
+<div id="highlight-panel">
+  <span>🖍️ ابزار مطالعه:</span>
+  <button class="hl-btn hl-btn-yellow" onclick="applyColorHighlight('#fff59d')" title="زرد"></button>
+  <button class="hl-btn hl-btn-green" onclick="applyColorHighlight('#c8e6c9')" title="سبز"></button>
+  <button class="hl-btn hl-btn-blue" onclick="applyColorHighlight('#bbdefb')" title="آبی"></button>
+  <button class="hl-btn hl-btn-pink" onclick="applyColorHighlight('#f8bbd0')" title="صورتی"></button>
+  <button class="panel-action-btn" onclick="addNoteAtSelection()">📝 یادداشت</button>
+  <button class="panel-action-btn" onclick="viewAllNotes()">🔍 لیست یادداشت‌ها</button>
+  <button class="panel-action-btn panel-action-btn-red" onclick="clearSelectedHighlight()">❌ پاک‌کردن</button>
+  <button class="panel-action-btn" style="background:#2e7d32;" onclick="exportModifiedHTML()">📥 خروجی گرفتن از فایل</button>
+</div>
+
+<!-- Modal window for adding/editing a note -->
+<div class="modal-overlay" id="note-edit-modal">
+  <div class="modal-card">
+    <h4 id="modal-title">ثبت یادداشت جدید در این محل</h4>
+    <textarea class="modal-textarea" id="modal-note-input" placeholder="نکته مهم کلاسی خود را جهت مرور سریع بنویسید..."></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="saveNoteChanges()">💾 ذخیره تغییرات</button>
+      <button class="btn btn-danger" id="btn-delete-note" onclick="deleteActiveNote()">❌ حذف یادداشت</button>
+      <button class="btn btn-secondary" onclick="closeNoteModal()">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal window for viewing all notes -->
+<div class="modal-overlay" id="all-notes-modal">
+  <div class="modal-card" style="max-height: 80%; overflow-y: auto; max-width: 600px;">
+    <h4>📋 تمام یادداشت‌های ثبت‌شده شما</h4>
+    <div id="all-notes-list" style="margin-bottom: 20px;">
+      <!-- Dynamic list populated automatically -->
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeAllNotesModal()">بستن پنجره</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const storageStateKey = "gi_pharma_session8_interactive_state";
+  let savedRange = null; 
+  let activeMarker = null;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    loadPageState();
+  });
+
+  function savePageState() {
+    const mainHTML = document.querySelector('.main').innerHTML;
+    localStorage.setItem(storageStateKey, mainHTML);
+  }
+
+  function loadPageState() {
+    const savedHTML = localStorage.getItem(storageStateKey);
+    if (savedHTML) {
+      document.querySelector('.main').innerHTML = savedHTML;
+    }
+  }
+
+  function applyColorHighlight(colorHex) {
+    const selection = window.getSelection();
+    if (!selection.rangeCount || selection.isCollapsed) {
+      alert("لطفاً ابتدا متنی از جزوه را با ماوس یا لمس طولانی انتخاب کنید.");
+      return;
+    }
+
+    const main = document.querySelector('.main');
+    const originalEditable = main.contentEditable;
+    
+    main.contentEditable = "true";
+    
+    try {
+      document.execCommand("styleWithCSS", false, true);
+      document.execCommand("backColor", false, colorHex);
+    } catch (e) {
+      console.error("خطای هایلایت:", e);
+    }
+    
+    main.contentEditable = originalEditable;
+    selection.removeAllRanges();
+    savePageState();
+  }
+
+  function clearSelectedHighlight() {
+    applyColorHighlight('transparent');
+  }
+
+  function addNoteAtSelection() {
+    const selection = window.getSelection();
+    if (!selection.rangeCount || selection.isCollapsed) {
+      alert("لطفاً ابتدا بخشی از متن را با کشیدن انگشت یا ماوس انتخاب کنید تا یادداشت به آنجا متصل شود.");
+      return;
+    }
+
+    savedRange = selection.getRangeAt(0).cloneRange();
+    
+    activeMarker = null; 
+    document.getElementById("modal-title").innerText = "ثبت یادداشت جدید در این محل";
+    document.getElementById("modal-note-input").value = "";
+    document.getElementById("btn-delete-note").style.display = "none";
+    document.getElementById("note-edit-modal").style.display = "flex";
+  }
+
+  function saveNoteChanges() {
+    const text = document.getElementById("modal-note-input").value.trim();
+    if (!text) {
+      alert("لطفاً متن یادداشت را وارد کنید.");
+      return;
+    }
+
+    if (activeMarker === null) {
+      if (savedRange) {
+        const marker = document.createElement("span");
+        marker.className = "note-marker";
+        marker.setAttribute("data-note", text);
+        marker.innerHTML = `📝<span class="note-tooltip">${escapeHTML(text)}</span>`;
+        marker.contentEditable = "false";
+        
+        try {
+          savedRange.collapse(false);
+          savedRange.insertNode(marker);
+        } catch (e) {
+          console.error("Error inserting marker:", e);
+          alert("امکان درج یادداشت در این بخش به دلیل تداخل تگ‌ها وجود ندارد. لطفا متن ساده‌تری را انتخاب کنید.");
+        }
+        savedRange = null;
+      } else {
+        alert("محدوده متن انتخاب شده معتبر نیست. لطفاً مجدداً متن را انتخاب کنید.");
+        return;
+      }
+    } else {
+      activeMarker.setAttribute("data-note", text);
+      activeMarker.innerHTML = `📝<span class="note-tooltip">${escapeHTML(text)}</span>`;
+    }
+
+    closeNoteModal();
+    savePageState();
+  }
+
+  function deleteActiveNote() {
+    if (activeMarker && confirm("آیا مایل به حذف این یادداشت هستید؟")) {
+      activeMarker.remove();
+      closeNoteModal();
+      savePageState();
+    }
+  }
+
+  function closeNoteModal() {
+    document.getElementById("note-edit-modal").style.display = "none";
+    activeMarker = null;
+    savedRange = null;
+  }
+
+  document.addEventListener("click", (e) => {
+    if (e.target.classList.contains("note-marker")) {
+      activeMarker = e.target;
+      const savedText = activeMarker.getAttribute("data-note") || "";
+      document.getElementById("modal-title").innerText = "مشاهده و ویرایش یادداشت";
+      document.getElementById("modal-note-input").value = savedText;
+      document.getElementById("btn-delete-note").style.display = "inline-block";
+      document.getElementById("note-edit-modal").style.display = "flex";
+    }
+  });
+
+  function viewAllNotes() {
+    const markers = document.querySelectorAll(".note-marker");
+    const listContainer = document.getElementById("all-notes-list");
+    listContainer.innerHTML = "";
+
+    if (markers.length === 0) {
+      listContainer.innerHTML = '<p style="text-align:center; color:var(--muted); font-size:14px; padding:20px 0;">هیچ یادداشتی در کل متن ثبت نشده است.</p>';
+      document.getElementById("all-notes-modal").style.display = "flex";
+      return;
+    }
+
+    markers.forEach((marker, index) => {
+      const noteText = marker.getAttribute("data-note") || "";
+      const context = marker.previousSibling ? marker.previousSibling.textContent.slice(-35) : "...";
+      
+      const card = document.createElement("div");
+      card.className = "mini-card mc-blue";
+      card.style.marginBottom = "12px";
+      card.innerHTML = `
+        <div style="font-size:11px; color:var(--muted); margin-bottom:5px;">یادداشت شماره ${index + 1} (متن مجاور: "...${escapeHTML(context)}")</div>
+        <div style="font-weight:bold; font-size:14px; line-height:1.6; white-space:pre-wrap; color:var(--text);">${escapeHTML(noteText)}</div>
+        <div style="margin-top:10px; display:flex; gap:8px;">
+          <button onclick="scrollToMarker(${index})" class="tag tag-blue" style="border:none; cursor:pointer; padding:4px 10px;">🔍 پرش به محل یادداشت</button>
+          <button onclick="deleteMarkerFromList(${index})" class="tag tag-red" style="border:none; cursor:pointer; padding:4px 10px;">❌ حذف</button>
+        </div>
+      `;
+      listContainer.appendChild(card);
+    });
+
+    document.getElementById("all-notes-modal").style.display = "flex";
+  }
+
+  window.scrollToMarker = function(index) {
+    const markers = document.querySelectorAll(".note-marker");
+    if (markers[index]) {
+      closeAllNotesModal();
+      markers[index].scrollIntoView({ behavior: "smooth", block: "center" });
+      
+      const originalBg = markers[index].style.backgroundColor;
+      markers[index].style.backgroundColor = "#ff5252";
+      markers[index].style.transform = "scale(1.4)";
+      
+      setTimeout(() => {
+        markers[index].style.backgroundColor = originalBg;
+        markers[index].style.transform = "scale(1)";
+      }, 1500);
+    }
+  };
+
+  window.deleteMarkerFromList = function(index) {
+    if (confirm("آیا مایل به حذف این یادداشت هستید؟")) {
+      const markers = document.querySelectorAll(".note-marker");
+      if (markers[index]) {
+        markers[index].remove();
+        savePageState();
+        viewAllNotes(); 
+      }
+    }
+  };
+
+  function exportModifiedHTML() {
+    const docClone = document.cloneNode(true);
+    const currentMainHTML = document.querySelector('.main').innerHTML;
+    docClone.querySelector('.main').innerHTML = currentMainHTML;
+    
+    const htmlString = '<!DOCTYPE html>\n' + docClone.documentElement.outerHTML;
+    
+    const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "pharmacology_session8_interactive_output.html";
+    link.click();
+  }
+
+  function closeAllNotesModal() {
+    document.getElementById("all-notes-modal").style.display = "none";
+  }
+
+  function escapeHTML(str) {
+    return str.replace(/[&<>'"]/g, 
+      tag => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[tag] || tag)
+    );
+  }
+</script>
+
+</body>
+</html>
